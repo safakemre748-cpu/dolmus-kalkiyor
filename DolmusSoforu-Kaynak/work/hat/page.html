@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Dolmuş Şoförü</title>
+<style>
+*{box-sizing:border-box;user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;margin:0;color:#fffcf3;background:#11171b;font:600 clamp(12px,1.21vw,20px)/1.25 'Segoe UI',Arial,sans-serif;--y:#ffbf24;--glass:linear-gradient(140deg,#0d181efa,#152027e5)}
+[hidden]{display:none!important}svg{width:1.25em;height:1.25em;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;fill:none;vertical-align:middle;flex:none}
+button{color:inherit;border:none;font:inherit;cursor:pointer;padding:0;background:none;display:inline-flex;gap:.65em;align-items:center;justify-content:center;border-radius:.56em;transition:background .18s,color .18s,transform .18s}
+button:hover{color:var(--y)}button:active{transform:scale(.968)}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#gl,.layer,#splash,#hud,#veil{position:absolute;inset:0;width:100%;height:100%}
+#splash{background:center/cover no-repeat}
+.layer{background:linear-gradient(90deg,#080f14f7 0%,#0a1118c9 25%,#0a11184d 52%,transparent 79%),linear-gradient(0deg,#090f14bd,transparent 25%,transparent 82%,#15130f2b)}
+.flex{display:flex;align-items:center;gap:.6em}
+#brand{position:absolute;top:6%;left:6.1%;font-size:.88em;font-weight:800;letter-spacing:.22em;color:#ffefcf}
+#brand svg{color:var(--y);height:1.85em;width:1.85em}
+#main{position:absolute;left:6%;top:50%;transform:translateY(-47%);width:50%}
+#route{font-size:1.06em;gap:.7em}#route svg{color:var(--y);width:1.7em}
+.badge{display:inline-flex;align-items:center;justify-content:center;padding:.24em .58em;border-radius:.31em;color:#191d20;background:var(--y);font-weight:900;letter-spacing:.04em}
+h1{font:1000 italic min(7.8vw,13.6vh)/.99 'Segoe UI Black','Arial Black',sans-serif;letter-spacing:-.06em;margin:.17em 0 .29em -.055em;text-shadow:0 .06em .18em #05050048}
+h1 b{color:var(--y);font-weight:inherit}
+#details{font-weight:500;color:#ece7db;gap:1.1em}
+#details span{gap:.46em}#details svg{color:#ffe1a1}
+#buttons{margin-top:2.45em;gap:.8em}
+.yellow,.soft{padding:.97em 1.38em;font-weight:750}
+.yellow{background:var(--y);color:#171b1e;font-size:1.13em;box-shadow:0 .3em 1.25em #0c0f1233}
+.yellow svg{stroke-width:2.4}.yellow:hover{color:#171b1e;background:#ffd25e;transform:translateY(-2px)}.yellow:disabled{opacity:.7;cursor:wait}
+.soft,#tools button{background:#182126d9;border:1px solid #ffffff40}
+.soft{font-size:1.04em;padding:1.04em 1.25em}.soft:hover,#tools button:hover{background:#28353c}
+#footer{position:absolute;bottom:5.8%;left:6%;font-size:.9em;color:#e2ddcf}
+#tools{position:absolute;right:2.15%;top:3.3%;z-index:3;display:flex;gap:.48em}#tools button{width:2.65em;height:2.65em;border-radius:50%}
+#nav,#meters,#speed,#tip,#note,#traffic{background:var(--glass);box-shadow:0 5px 20px #0003;border:1px solid #ffffff26;border-radius:.78em;position:absolute}
+#nav{left:2%;top:3.3%;min-width:16.5em;padding:.84em 1em .8em}
+#dest{font-size:1.18em;letter-spacing:-.02em;font-weight:730}
+#meta{display:flex;justify-content:space-between;margin-top:.5em;gap:1em;color:#d2d7d9;font-size:.88em;font-weight:550}
+#dist{color:#ffcd59;font-weight:750}
+#manifest{position:absolute;background:var(--glass);left:2%;top:calc(3.3% + 7.15em);padding:.83em 1.06em;width:17.6em;border-radius:.66em;border:1px solid #ffffff29;box-shadow:0 5px 20px #0003}
+#manifest .row{font-size:.89em}#manifest h3{margin:0 0 .7em;font-size:1em;color:#ffce58}
+#manifestBtn{display:flex;font-size:.84em;color:#ffcc61;padding:0 .2em}
+#nav{cursor:pointer}
+#blink{position:absolute;left:43.5%;width:13%;bottom:8.2%;display:flex;justify-content:space-between;color:#3ff188;filter:drop-shadow(0 1px 4px #000)}
+#blink svg{stroke-width:3.7;width:1.6em;height:1.6em}
+#hud.cab #blink{bottom:19.5%;left:31.9%;width:18.5%}
+#progress{display:flex;align-items:center;height:6px;margin-top:.85em;justify-content:space-between}
+#progress i{height:.39em;background:#69737b;flex:1;border-radius:.2em;margin-right:.25em}
+#progress .done{background:#f8b830}#progress .next{background:#fff8df}
+#meters{top:3.3%;right:14.68em;min-height:2.65em;padding:0 1em;gap:1em;font-weight:700}
+#meters>span{gap:.4em}#meters>span+span{padding-left:.93em;border-left:1px solid #ffffff35}
+#meters svg{color:#ffd05a}
+#traffic{top:4%;left:45%;padding:.6em .82em}
+#traffic i{display:inline-block;height:1em;width:1em;border-radius:100%;background:currentColor;box-shadow:0 0 10px currentColor}
+#speed{bottom:4%;left:2%;padding:.58em 1.1em;gap:.75em}#km{font:800 2.67em/1.05 'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}#speed small{color:#c7cccf;font-size:.86em}
+#gear{color:var(--y);border:1px solid #ffffff40;border-radius:.3em;padding:.23em .41em}
+#tip,#note{left:50%;transform:translateX(-50%);white-space:nowrap}
+#tip{bottom:5%;font-size:1.04em;padding:.68em 1.1em;gap:.65em}
+#hud.cab #tip{bottom:40.7%}#hud.cab #speed{display:none}
+kbd{font:bold .89em 'Segoe UI',sans-serif;color:#16191a;background:var(--y);min-width:1.9em;padding:.29em .5em;display:inline-flex;justify-content:center;align-items:center;border-radius:.33em;box-shadow:0 .12em #b58016}
+#note{top:19%;padding:.59em 1.08em;background:#10191de6;font-weight:550;color:#fff2d5}
+#help{position:absolute;right:2%;bottom:4%;gap:1em;font-size:.88em;text-shadow:0 1px 5px #000,0 2px 12px #000,0 0 3px #000}#help b{font-weight:800;color:#ffcf60}
+#veil{z-index:5;background:#060e14b5;display:grid;place-items:center;backdrop-filter:blur(6px)}
+#panel{width:min(31em,90%);max-height:93vh;overflow:auto;background:linear-gradient(147deg,#1f2c32,#10171c);padding:2em;border:1px solid #ffffff35;border-radius:1.2em;box-shadow:0 18px 80px #0007}
+h2{font-size:1.93em;margin:0 0 .7em;letter-spacing:-.03em}
+#panel p{line-height:1.58;margin:.56em 0 1.3em;color:#dce0e2;font-weight:480}
+.row{display:flex;justify-content:space-between;align-items:center;padding:.58em 0;border-top:1px solid #ffffff1c;gap:.45em}
+.row strong{color:#ffd270}#actions{margin-top:1.4em;display:flex;gap:.65em}
+#actions button{font-size:1em;flex:1}
+#touch{display:none;position:absolute;inset:auto 2% 2%;justify-content:space-between;pointer-events:none}
+#touch button{pointer-events:auto;background:#0d141acc;font-weight:850;min-height:3.9em;min-width:4.25em;border:1px solid #ffffff40}#touch button:active{background:var(--y);color:#222}#touch svg{width:2em;height:2em}
+#rotate{display:none}
+@media (pointer:coarse){#touch{display:flex}#help{display:none}#speed{bottom:24%;font-size:.8em}#tip{bottom:26%}}
+@media(max-height:520px),(max-width:960px){body{font-size:clamp(10px,1.38vw,13px)}#main{transform:translateY(-43%)}#buttons{margin-top:1.5em}#help{display:none}#note{top:28%}#meters{gap:.38em;padding:0 .58em;right:14.3em}#meters>span+span{padding-left:.4em}}
+@media(orientation:portrait){#rotate{display:grid;place-items:center;position:absolute;inset:0;z-index:10;background:#101b22;font-size:1.48em;color:var(--y)}}
+</style></head><body>
+<canvas id="gl"></canvas>
+<div id="splash"><div class="layer"></div>
+<div id="brand" class="flex"><i data-icon="bus"></i> İSTANBUL &nbsp; / &nbsp; SAHİL HATTI</div>
+<div id="main">
+<div class="flex" id="route"><span class="badge">D34</span>Üsküdar <i data-icon="arrow"></i> Çengelköy</div>
+<h1>DOLMUŞ<br><b>ŞOFÖRÜ</b></h1>
+<div class="flex" id="details"><span class="flex"><i data-icon="pin"></i>7 durak</span><span class="flex"><i data-icon="road"></i>1,3 km</span><span class="flex"><i data-icon="person"></i>15 kişilik</span></div>
+<div class="flex" id="buttons"><button class="yellow" id="play" disabled><span id="start">Hazırlanıyor…</span><i data-icon="arrow"></i></button><button class="soft" id="keys"><i data-icon="keys"></i>Kontroller</button></div>
+</div><div id="footer"></div>
+</div>
+<div id="hud" hidden>
+<div id="nav" title="Yolcu listesi (Tab)"><div class="flex"><span class="badge" id="badge">D34</span><b id="dest"></b><button id="manifestBtn" aria-label="Yolcu listesi">⌄</button></div><div id="meta"><span id="dist"></span><span id="counts"></span></div><div id="progress"></div></div>
+<div id="manifest" hidden></div><div id="blink" hidden><i data-icon="left"></i><i data-icon="arrow"></i></div><div class="flex" id="meters"><span class="flex"><i data-icon="person"></i><span id="count"></span></span><span class="flex"><i data-icon="cash"></i><span id="money"></span></span><span class="flex" title="Sürüş puanı"><i data-icon="star"></i><span id="score"></span></span></div>
+<div id="traffic" class="flex"><i></i><span></span></div>
+<div class="flex" id="speed"><span id="km"></span><small>km/h</small><b id="gear"></b></div>
+<div id="note"></div><div class="flex" id="tip"><kbd></kbd><span></span></div>
+<div class="flex" id="help"><span><b>C</b> Kamera</span><span><b>H</b> Korna</span><span><b>Esc</b> Menü</span></div>
+<div id="touch"><div class="flex"><button data-move="left" data-icon="left"></button><button data-move="right" data-icon="arrow"></button><button id="rev">R</button></div><div class="flex"><button id="open">Kapı</button><button data-move="brake">Fren</button><button data-move="gas" style="background:#c48919">Gaz</button></div></div>
+</div>
+<div id="tools"><button id="cam" hidden data-icon="cam" title="Kamera (C)"></button><button id="audio" data-icon="audio" title="Ses (M)"></button><button id="full" data-icon="full" title="Tam ekran (F)"></button><button id="pause" hidden data-icon="pause" title="Duraklat (Esc)"></button></div>
+<div id="veil" hidden><div id="panel"><h2></h2><div id="content"></div><div id="actions"></div></div></div>
+<div id="rotate">Oynamak için ekranı yatay çevir.</div>
+<script>/*script*/</script></body></html>
