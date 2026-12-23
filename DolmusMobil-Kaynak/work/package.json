@@ -1,0 +1,14 @@
+{
+  "name": "dolmus-mobil",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "cd mobil && node build.cjs",
+    "test": "cd mobil && node kontrol.mjs",
+    "test:touch": "cd mobil && node build.cjs -test && node mobile.cjs",
+    "test:webkit": "cd mobil && node build.cjs -test && node safari.cjs"
+  },
+  "dependencies": { "three": "0.160.1" },
+  "devDependencies": { "sharp": "0.35.4", "esbuild": "0.25.12", "playwright": "1.62.1" }
+}
