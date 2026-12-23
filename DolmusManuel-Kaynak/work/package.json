@@ -1,0 +1,6 @@
+{
+ "name":"dolmus-manuel","version":"1.0.0","type":"module","private":true,
+ "scripts":{"test":"node vites/simtest.cjs && node vites/service.cjs", "build":"cd vites && node build.cjs"},
+ "dependencies":{"three":"0.160.1"},
+ "devDependencies":{"sharp":"0.35.4","esbuild":"0.25.12","playwright":"1.62.1"}
+}
